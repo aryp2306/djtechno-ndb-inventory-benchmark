@@ -6,8 +6,6 @@ This repository contains the artifacts for the article:
 
 > A. Prabowo and Wagiyah, "Perancangan Kerangka Uji Reprodusibel MySQL NDB Cluster untuk Transaksi Persediaan Multicabang," *Djtechno: Jurnal Teknologi Informasi*, 2026.
 
-Archived version (Zenodo): **DOI: _to be added after the first release_**
-
 > **Status.** The article reports *software validation only*: the dataset generator, the percentile function, and the transaction logic on SQLite. Performance and fault-tolerance measurements on a real MySQL NDB Cluster have **not** been completed yet. This repository provides the protocol and scripts for those measurements.
 
 ## Contents
