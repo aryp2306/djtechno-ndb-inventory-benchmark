@@ -1,0 +1,12 @@
+{
+  "title": "djtechno-ndb-inventory-benchmark: Reproducible MySQL NDB Cluster evaluation framework for multi-branch inventory transactions",
+  "upload_type": "software",
+  "description": "Software artifacts accompanying the article \"Perancangan Kerangka Uji Reprodusibel MySQL NDB Cluster untuk Transaksi Persediaan Multicabang\" (Djtechno: Jurnal Teknologi Informasi, 2026): synthetic dataset generator (seed 20261024), Docker Compose topology for MySQL InnoDB and MySQL NDB Cluster 8.0, transaction benchmark client, inventory audit, and unit tests. All data are synthetic.",
+  "creators": [
+    {"name": "Prabowo, Ary", "affiliation": "Universitas Esa Unggul"},
+    {"name": "Wagiyah", "affiliation": "Badan Riset dan Inovasi Nasional"}
+  ],
+  "license": "MIT",
+  "keywords": ["MySQL NDB Cluster", "distributed database", "benchmarking", "inventory integrity", "reproducibility"],
+  "language": "eng"
+}

@@ -1,0 +1,96 @@
+# Lab only. Images and startup order based on Oracle MySQL NDB Cluster Docker documentation.
+# Not a production high-availability design. Keep ports on localhost.
+name: ndb-inventory-benchmark
+services:
+  management:
+    image: container-registry.oracle.com/mysql/community-cluster:8.0
+    command: ["ndb_mgmd"]
+    volumes:
+      - ./infra/mysql-cluster.cnf:/etc/mysql-cluster.cnf:ro
+      - management_store:/var/lib/mysql-cluster
+    networks:
+      cluster:
+        ipv4_address: 192.168.88.2
+    restart: 'no'
+
+  ndb1:
+    image: container-registry.oracle.com/mysql/community-cluster:8.0
+    command: ["ndbd"]
+    depends_on: [management]
+    volumes:
+      - ./infra/my.cnf:/etc/my.cnf:ro
+      - ndb1_store:/var/lib/mysql
+    networks:
+      cluster:
+        ipv4_address: 192.168.88.3
+    restart: 'no'
+
+  ndb2:
+    image: container-registry.oracle.com/mysql/community-cluster:8.0
+    command: ["ndbd"]
+    depends_on: [management]
+    volumes:
+      - ./infra/my.cnf:/etc/my.cnf:ro
+      - ndb2_store:/var/lib/mysql
+    networks:
+      cluster:
+        ipv4_address: 192.168.88.4
+    restart: 'no'
+
+  sql1:
+    image: container-registry.oracle.com/mysql/community-cluster:8.0
+    command: ["mysqld"]
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Define MYSQL_ROOT_PASSWORD in .env}
+      MYSQL_ROOT_HOST: '%'
+    depends_on: [ndb1, ndb2]
+    volumes:
+      - ./infra/my.cnf:/etc/my.cnf:ro
+      - sql1_store:/var/lib/mysql
+    ports: ['127.0.0.1:3307:3306']
+    networks:
+      cluster:
+        ipv4_address: 192.168.88.10
+    restart: 'no'
+
+  sql2:
+    image: container-registry.oracle.com/mysql/community-cluster:8.0
+    command: ["mysqld"]
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Define MYSQL_ROOT_PASSWORD in .env}
+      MYSQL_ROOT_HOST: '%'
+    depends_on: [ndb1, ndb2]
+    volumes:
+      - ./infra/my.cnf:/etc/my.cnf:ro
+      - sql2_store:/var/lib/mysql
+    ports: ['127.0.0.1:3308:3306']
+    networks:
+      cluster:
+        ipv4_address: 192.168.88.11
+    restart: 'no'
+
+  baseline:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Define MYSQL_ROOT_PASSWORD in .env}
+      MYSQL_ROOT_HOST: '%'
+    command: ["--max_connections=300"]
+    volumes:
+      - baseline_store:/var/lib/mysql
+    ports: ['127.0.0.1:3306:3306']
+    networks: [cluster]
+    restart: 'no'
+
+volumes:
+  management_store:
+  ndb1_store:
+  ndb2_store:
+  sql1_store:
+  sql2_store:
+  baseline_store:
+
+networks:
+  cluster:
+    ipam:
+      config:
+        - subnet: 192.168.88.0/24

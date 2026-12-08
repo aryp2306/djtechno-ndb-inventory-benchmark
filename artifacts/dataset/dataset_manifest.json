@@ -1,0 +1,20 @@
+{
+  "kind": "SYNTHETIC_NOT_REAL_BUSINESS_DATA",
+  "seed": 20261024,
+  "branches": 4,
+  "products": 100,
+  "files": {
+    "branches.csv": {
+      "rows": 4,
+      "sha256": "3c648a4eafab36e6e775418014ee3ed5f6b446534aea58334b88c4e478f99f3b"
+    },
+    "products.csv": {
+      "rows": 100,
+      "sha256": "e6190950090dc12a103cb0be8d6abbea138141b06d89fe285c5e901aee9e701a"
+    },
+    "inventory.csv": {
+      "rows": 400,
+      "sha256": "5e30f49a689f24512c0cc27e9221bf67bc171ae93c21d9c95a3cef3679479738"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "djtechno-ndb-inventory-benchmark: Reproducible MySQL NDB Cluster evaluation framework for multi-branch inventory transactions"
+version: "1.0.0"
+license: MIT
+repository-code: "https://github.com/aryp2306/djtechno-ndb-inventory-benchmark"
+keywords: [MySQL NDB Cluster, distributed database, benchmarking, inventory integrity, reproducibility]
+authors:
+  - family-names: Prabowo
+    given-names: Ary
+    affiliation: "Program Studi Teknik Informatika, Fakultas Ilmu Komputer, Universitas Esa Unggul"
+  - name: Wagiyah
+    affiliation: "Badan Riset dan Inovasi Nasional"
+preferred-citation:
+  type: article
+  title: "Perancangan Kerangka Uji Reprodusibel MySQL NDB Cluster untuk Transaksi Persediaan Multicabang"
+  journal: "Djtechno: Jurnal Teknologi Informasi"
+  year: 2026
+  authors:
+    - family-names: Prabowo
+      given-names: Ary
+    - name: Wagiyah
